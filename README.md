@@ -14,30 +14,22 @@ An AI-powered system for recommending SHL assessments based on job descriptions,
 
 ## 📊 Evaluation Results
 
-The system was evaluated using realistic job description queries and URL parsing tests against a set of ground-truth relevant assessments. The evaluation uses fuzzy matching with normalized names to account for slight variations in assessment naming.
+These scores come from **one test query**, so they show how the system behaves on a single example. They are not a measure of overall accuracy.
 
-### Evaluation Methodology:
-- **Test Queries**: Multiple test queries including direct text descriptions and job URLs
-- **Ground Truth**: Each query has predefined relevant assessment names
-- **Metrics**: Recall, Precision, Average Precision (AP), NDCG, and F1 scores
-- **Fuzzy Matching**: Names are normalized and compared with fuzzy matching (threshold 80%)
-- **K Values**: The system was evaluated at K=3, K=5, and K=10 recommendations
+**Test query:** "I am hiring for Java developers who can also collaborate effectively with my business teams. Looking for an assessment(s) that can be completed in 40 minutes."
 
-### Evaluation Results:
+The recommendations were compared with a predefined list of 8 relevant assessments. Names were matched with fuzzy matching at an 80% threshold, to allow for small differences in spelling.
 
-#### For K=3 Recommendations:
-- **Recall@3**: 0.57 (percentage of relevant assessments found in top 3)
-- **Precision@3**: 1.0 (all recommendations were relevant)
+| Top K | Relevant results returned | Recall | Precision |
+|---|---|---|---|
+| 3 | 3 of 3 | 0.375 | 1.0 |
+| 5 | 5 of 5 | 0.625 | 1.0 |
+| 10 | 7 of 10 | 0.875 | 0.7 |
 
-#### For K=5 Recommendations:
-- **Recall@5**: 0.625 (percentage of relevant assessments found in top 5)
-- **Precision@5**: 1.0 (all recommendations were relevant)
+- **Recall:** the share of the 8 relevant assessments that were returned. With only 3 results, the highest possible recall is 0.375.
+- **Precision:** the share of returned assessments that were relevant.
 
-#### For K=10 Recommendations:
-- **Recall@10**: 0.875 (percentage of relevant assessments found in top 10)
-- **Precision@10**: 0.7 (70% of recommendations were relevant)
-
-The results demonstrate that the system achieves high precision at all thresholds, with recall increasing as K increases.
+`evaluation/evaluate.py` also defines a second text query and a job URL query. Their results are not included here.
 
 ## 🔧 Technology Stack
 
@@ -56,7 +48,7 @@ The results demonstrate that the system achieves high precision at all threshold
 
 1. Clone the repository
    ```bash
-   git clone https://github.com/ShresthJn19/SHL-Recommendation-System
+   git clone https://github.com/Shresth-Jain19/SHL-Recommendation-System
    cd SHL-Recommendation-System
    ```
 
