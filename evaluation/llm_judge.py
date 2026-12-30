@@ -1,6 +1,6 @@
 """Can a small open-source LLM tell which search results are relevant? No API key needed.
 
-    python evaluation/llm_judge.py
+    python evaluation/llm_judge.py          # about 5 minutes on a 2-core CPU, plus a 4 GB download
 
 For each query, the model sees each of the app's top 10 results and answers Yes or No: is it relevant?
 Its answers are compared with the labels in queries.json, and its confidence is used to re-order the 10.

@@ -43,7 +43,26 @@ pip install -r evaluation/requirements.txt
 python evaluation/evaluate.py
 ```
 
-**LLM explanations:** `evaluation/llm_eval.py` asks one or more LLMs to explain the top 3 results using only the catalog text. A person then scores each reason for relevance and grounding without seeing which model wrote it. The report compares quality, consistency between runs, format errors, speed and tokens. Instructions are at the top of the file. It has not been run with real models yet, so there are no LLM scores to report.
+### Can a small LLM pick the relevant results?
+
+`evaluation/llm_judge.py` shows a model each of the app's top 10 results for the 25 queries (250 in total, 89 relevant) and asks whether it is relevant. The models are open-source and run on a laptop CPU, with no API key. The prompt and measures were fixed before the first run.
+
+| Model | AUC (0.5 = guessing) | Precision@3 after re-ordering (app: 0.653) | Seconds per result |
+|---|---|---|---|
+| Qwen2.5-0.5B-Instruct | 0.661 | 0.533 | 0.3 |
+| Qwen2.5-1.5B-Instruct | 0.842 | 0.760 | 0.7 |
+
+- **The larger model ranks results well.** Re-ordering by its confidence moves precision@3 from 0.653 to 0.760. That is promising but not conclusive: the 95% interval for the change is -0.03 to +0.24.
+- **The smaller model makes the order worse**, so model choice matters here.
+- **Neither works as a plain yes/no filter.** Both say Yes to almost everything (balanced accuracy 50% and 54%). Only their confidence is useful.
+
+All scores: [evaluation/judge_results.md](evaluation/judge_results.md)
+
+```bash
+python evaluation/llm_judge.py
+```
+
+**LLM explanations (not run yet):** `evaluation/llm_eval.py` asks commercial or hosted models to explain the top 3 results, for a person to score without seeing the model name. It needs API keys, so there are no scores to report yet.
 
 **Limits**
 - 25 queries is a small set, so small differences between methods may not mean much.
