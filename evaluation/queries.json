@@ -1,0 +1,572 @@
+{
+  "label_status": "draft: written by Claude before any search was run, not yet reviewed by the project owner",
+  "label_rule": "An assessment is relevant if it directly tests a skill, role or ability the query names and fits any time limit stated.",
+  "queries": [
+    {
+      "id": "q01",
+      "query": "I am hiring for Java developers who can also collaborate effectively with my business teams. Looking for an assessment(s) that can be completed in 40 minutes.",
+      "relevant": [
+        {
+          "name": "Java 8 (New)",
+          "url": "https://www.shl.com/solutions/products/product-catalog/view/java-8-new/"
+        },
+        {
+          "name": "Core Java (Advanced Level) (New)",
+          "url": "https://www.shl.com/solutions/products/product-catalog/view/core-java-advanced-level-new/"
+        },
+        {
+          "name": "Core Java (Entry Level) (New)",
+          "url": "https://www.shl.com/solutions/products/product-catalog/view/core-java-entry-level-new/"
+        },
+        {
+          "name": "Java 2 Platform Enterprise Edition 1.4 Fundamental",
+          "url": "https://www.shl.com/solutions/products/product-catalog/view/java-2-platform-enterprise-edition-1-4-fundamental/"
+        },
+        {
+          "name": "Java Platform Enterprise Edition 7 (Java EE 7)",
+          "url": "https://www.shl.com/solutions/products/product-catalog/view/java-platform-enterprise-edition-7-java-ee-7/"
+        },
+        {
+          "name": "Java Design Patterns (New)",
+          "url": "https://www.shl.com/solutions/products/product-catalog/view/java-design-patterns-new/"
+        },
+        {
+          "name": "Java Frameworks (New)",
+          "url": "https://www.shl.com/solutions/products/product-catalog/view/java-frameworks-new/"
+        },
+        {
+          "name": "Java Web Services (New)",
+          "url": "https://www.shl.com/solutions/products/product-catalog/view/java-web-services-new/"
+        },
+        {
+          "name": "Interpersonal Communications",
+          "url": "https://www.shl.com/solutions/products/product-catalog/view/interpersonal-communications/"
+        }
+      ]
+    },
+    {
+      "id": "q02",
+      "query": "Looking to hire mid-level professionals who are proficient in Python, SQL and Java Script. Need an assessment package that can test all skills with max duration of 60 minutes.",
+      "relevant": [
+        {
+          "name": "Python (New)",
+          "url": "https://www.shl.com/solutions/products/product-catalog/view/python-new/"
+        },
+        {
+          "name": "SQL (New)",
+          "url": "https://www.shl.com/solutions/products/product-catalog/view/sql-new/"
+        },
+        {
+          "name": "JavaScript (New)",
+          "url": "https://www.shl.com/solutions/products/product-catalog/view/javascript-new/"
+        },
+        {
+          "name": "Automata - SQL (New)",
+          "url": "https://www.shl.com/solutions/products/product-catalog/view/automata-sql-new/"
+        }
+      ]
+    },
+    {
+      "id": "q03",
+      "query": "Data analyst who works in SQL and Excel and builds Tableau dashboards.",
+      "relevant": [
+        {
+          "name": "SQL (New)",
+          "url": "https://www.shl.com/solutions/products/product-catalog/view/sql-new/"
+        },
+        {
+          "name": "Automata - SQL (New)",
+          "url": "https://www.shl.com/solutions/products/product-catalog/view/automata-sql-new/"
+        },
+        {
+          "name": "MS Excel (New)",
+          "url": "https://www.shl.com/solutions/products/product-catalog/view/ms-excel-new/"
+        },
+        {
+          "name": "Microsoft Excel 365 (New)",
+          "url": "https://www.shl.com/solutions/products/product-catalog/view/microsoft-excel-365-new/"
+        },
+        {
+          "name": "Microsoft Excel 365 - Essentials (New)",
+          "url": "https://www.shl.com/solutions/products/product-catalog/view/microsoft-excel-365-essentials-new/"
+        },
+        {
+          "name": "Tableau (New)",
+          "url": "https://www.shl.com/solutions/products/product-catalog/view/tableau-new/"
+        }
+      ]
+    },
+    {
+      "id": "q04",
+      "query": "Data scientist with Python or R and a solid grounding in statistics.",
+      "relevant": [
+        {
+          "name": "Data Science (New)",
+          "url": "https://www.shl.com/solutions/products/product-catalog/view/data-science-new/"
+        },
+        {
+          "name": "Automata Data Science (New)",
+          "url": "https://www.shl.com/solutions/products/product-catalog/view/automata-data-science-new/"
+        },
+        {
+          "name": "Automata Data Science Pro (New)",
+          "url": "https://www.shl.com/solutions/products/product-catalog/view/automata-data-science-pro-new/"
+        },
+        {
+          "name": "Python (New)",
+          "url": "https://www.shl.com/solutions/products/product-catalog/view/python-new/"
+        },
+        {
+          "name": "R Programming (New)",
+          "url": "https://www.shl.com/solutions/products/product-catalog/view/r-programming-new/"
+        },
+        {
+          "name": "Basic Statistics (New)",
+          "url": "https://www.shl.com/solutions/products/product-catalog/view/basic-statistics-new/"
+        }
+      ]
+    },
+    {
+      "id": "q05",
+      "query": "Big data engineer to run Hadoop, Spark, Hive and Kafka pipelines.",
+      "relevant": [
+        {
+          "name": "Apache Hadoop (New)",
+          "url": "https://www.shl.com/solutions/products/product-catalog/view/apache-hadoop-new/"
+        },
+        {
+          "name": "Apache Hadoop Extensions (New)",
+          "url": "https://www.shl.com/solutions/products/product-catalog/view/apache-hadoop-extensions-new/"
+        },
+        {
+          "name": "Apache Spark (New)",
+          "url": "https://www.shl.com/solutions/products/product-catalog/view/apache-spark-new/"
+        },
+        {
+          "name": "Apache Hive (New)",
+          "url": "https://www.shl.com/solutions/products/product-catalog/view/apache-hive-new/"
+        },
+        {
+          "name": "Apache Kafka (New)",
+          "url": "https://www.shl.com/solutions/products/product-catalog/view/apache-kafka-new/"
+        }
+      ]
+    },
+    {
+      "id": "q06",
+      "query": "Backend developer for C# and ASP.NET MVC applications.",
+      "relevant": [
+        {
+          "name": "C# Programming (New)",
+          "url": "https://www.shl.com/solutions/products/product-catalog/view/c-programming-new-4039/"
+        },
+        {
+          "name": "ASP .NET with C# (New)",
+          "url": "https://www.shl.com/solutions/products/product-catalog/view/asp-net-with-c-new/"
+        },
+        {
+          "name": ".NET MVC (New)",
+          "url": "https://www.shl.com/solutions/products/product-catalog/view/net-mvc-new/"
+        },
+        {
+          "name": "ASP.NET 4.5",
+          "url": "https://www.shl.com/solutions/products/product-catalog/view/asp-net-4-5/"
+        },
+        {
+          "name": ".NET Framework 4.5",
+          "url": "https://www.shl.com/solutions/products/product-catalog/view/net-framework-4-5/"
+        }
+      ]
+    },
+    {
+      "id": "q07",
+      "query": "Front-end developer who builds React interfaces with HTML, CSS and JavaScript.",
+      "relevant": [
+        {
+          "name": "HTML/CSS (New)",
+          "url": "https://www.shl.com/solutions/products/product-catalog/view/htmlcss-new/"
+        },
+        {
+          "name": "HTML5 (New)",
+          "url": "https://www.shl.com/solutions/products/product-catalog/view/html5-new/"
+        },
+        {
+          "name": "CSS3 (New)",
+          "url": "https://www.shl.com/solutions/products/product-catalog/view/css3-new/"
+        },
+        {
+          "name": "JavaScript (New)",
+          "url": "https://www.shl.com/solutions/products/product-catalog/view/javascript-new/"
+        },
+        {
+          "name": "ReactJS (New)",
+          "url": "https://www.shl.com/solutions/products/product-catalog/view/reactjs-new/"
+        },
+        {
+          "name": "Automata Front End",
+          "url": "https://www.shl.com/solutions/products/product-catalog/view/automata-front-end/"
+        }
+      ]
+    },
+    {
+      "id": "q08",
+      "query": "DevOps engineer for Docker, Kubernetes and Jenkins on Linux servers.",
+      "relevant": [
+        {
+          "name": "Docker (New)",
+          "url": "https://www.shl.com/solutions/products/product-catalog/view/docker-new/"
+        },
+        {
+          "name": "Kubernetes (New)",
+          "url": "https://www.shl.com/solutions/products/product-catalog/view/kubernetes-new/"
+        },
+        {
+          "name": "Jenkins (New)",
+          "url": "https://www.shl.com/solutions/products/product-catalog/view/jenkins-new/"
+        },
+        {
+          "name": "Linux Administration (New)",
+          "url": "https://www.shl.com/solutions/products/product-catalog/view/linux-administration-new/"
+        },
+        {
+          "name": "Linux Operating System",
+          "url": "https://www.shl.com/solutions/products/product-catalog/view/linux-operating-system/"
+        }
+      ]
+    },
+    {
+      "id": "q09",
+      "query": "QA engineer to automate browser tests in Selenium and run manual test cases.",
+      "relevant": [
+        {
+          "name": "Selenium (New)",
+          "url": "https://www.shl.com/solutions/products/product-catalog/view/selenium-new/"
+        },
+        {
+          "name": "Automata Selenium",
+          "url": "https://www.shl.com/solutions/products/product-catalog/view/automata-selenium/"
+        },
+        {
+          "name": "Manual Testing (New)",
+          "url": "https://www.shl.com/solutions/products/product-catalog/view/manual-testing-new/"
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "query": "Entry-level cashiers who can handle and count cash accurately.",
+      "relevant": [
+        {
+          "name": "Cashier Solution",
+          "url": "https://www.shl.com/solutions/products/product-catalog/view/cashier-solution/"
+        },
+        {
+          "name": "Entry Level Cashier Solution",
+          "url": "https://www.shl.com/solutions/products/product-catalog/view/entry-level-cashier-solution/"
+        },
+        {
+          "name": "Count Out The Money",
+          "url": "https://www.shl.com/solutions/products/product-catalog/view/count-out-the-money/"
+        }
+      ]
+    },
+    {
+      "id": "q11",
+      "query": "Customer service agents to take phone calls in a contact center.",
+      "relevant": [
+        {
+          "name": "Contact Center Call Simulation (New)",
+          "url": "https://www.shl.com/solutions/products/product-catalog/view/contact-center-call-simulation-new/"
+        },
+        {
+          "name": "Customer Service Phone Simulation",
+          "url": "https://www.shl.com/solutions/products/product-catalog/view/customer-service-phone-simulation/"
+        },
+        {
+          "name": "Customer Service Phone Solution",
+          "url": "https://www.shl.com/solutions/products/product-catalog/view/customer-service-phone-solution/"
+        },
+        {
+          "name": "Entry Level Customer Serv-Retail & Contact Center",
+          "url": "https://www.shl.com/solutions/products/product-catalog/view/entry-level-customer-serv-retail-and-contact-center/"
+        }
+      ]
+    },
+    {
+      "id": "q12",
+      "query": "Accounts payable and accounts receivable clerk.",
+      "relevant": [
+        {
+          "name": "Accounts Payable (New)",
+          "url": "https://www.shl.com/solutions/products/product-catalog/view/accounts-payable-new/"
+        },
+        {
+          "name": "Accounts Payable Simulation (New)",
+          "url": "https://www.shl.com/solutions/products/product-catalog/view/accounts-payable-simulation-new/"
+        },
+        {
+          "name": "Accounts Receivable (New)",
+          "url": "https://www.shl.com/solutions/products/product-catalog/view/accounts-receivable-new/"
+        },
+        {
+          "name": "Accounts Receivable Simulation (New)",
+          "url": "https://www.shl.com/solutions/products/product-catalog/view/accounts-receivable-simulation-new/"
+        }
+      ]
+    },
+    {
+      "id": "q13",
+      "query": "Numerical reasoning test for graduate applicants.",
+      "relevant": [
+        {
+          "name": "SHL Verify Interactive – Numerical Reasoning",
+          "url": "https://www.shl.com/solutions/products/product-catalog/view/shl-verify-interactive-numerical-reasoning/"
+        },
+        {
+          "name": "SHL Verify Interactive Numerical Calculation",
+          "url": "https://www.shl.com/solutions/products/product-catalog/view/shl-verify-interactive-numerical-calculation/"
+        },
+        {
+          "name": "Verify - Numerical Ability",
+          "url": "https://www.shl.com/solutions/products/product-catalog/view/verify-numerical-ability/"
+        }
+      ]
+    },
+    {
+      "id": "q14",
+      "query": "A personality questionnaire that shows how a candidate is likely to behave at work.",
+      "relevant": [
+        {
+          "name": "Occupational Personality Questionnaire OPQ32r",
+          "url": "https://www.shl.com/solutions/products/product-catalog/view/occupational-personality-questionnaire-opq32r/"
+        }
+      ]
+    },
+    {
+      "id": "q15",
+      "query": "Check the spoken English of voice support agents.",
+      "relevant": [
+        {
+          "name": "SVAR - Spoken English (AUS)",
+          "url": "https://www.shl.com/solutions/products/product-catalog/view/svar-spoken-english-aus/"
+        },
+        {
+          "name": "SVAR - Spoken English (Indian Accent)  (New)",
+          "url": "https://www.shl.com/solutions/products/product-catalog/view/svar-spoken-english-indian-accent-new/"
+        },
+        {
+          "name": "SVAR - Spoken English (U.K.)",
+          "url": "https://www.shl.com/solutions/products/product-catalog/view/svar-spoken-english-u-k/"
+        },
+        {
+          "name": "SVAR - Spoken English (US)  (New)",
+          "url": "https://www.shl.com/solutions/products/product-catalog/view/svar-spoken-english-us-new/"
+        }
+      ]
+    },
+    {
+      "id": "q16",
+      "query": "Executive assistant who uses Word, Excel and PowerPoint every day.",
+      "relevant": [
+        {
+          "name": "Microsoft Word 365 - Essentials (New)",
+          "url": "https://www.shl.com/solutions/products/product-catalog/view/microsoft-word-365-essentials-new/"
+        },
+        {
+          "name": "Microsoft Word 365 (New)",
+          "url": "https://www.shl.com/solutions/products/product-catalog/view/microsoft-word-365-new/"
+        },
+        {
+          "name": "Microsoft Excel 365 - Essentials (New)",
+          "url": "https://www.shl.com/solutions/products/product-catalog/view/microsoft-excel-365-essentials-new/"
+        },
+        {
+          "name": "Microsoft Excel 365 (New)",
+          "url": "https://www.shl.com/solutions/products/product-catalog/view/microsoft-excel-365-new/"
+        },
+        {
+          "name": "Microsoft PowerPoint 365 - Essentials (New)",
+          "url": "https://www.shl.com/solutions/products/product-catalog/view/microsoft-powerpoint-365-essentials-new/"
+        },
+        {
+          "name": "MS Word (New)",
+          "url": "https://www.shl.com/solutions/products/product-catalog/view/ms-word-new/"
+        },
+        {
+          "name": "MS Excel (New)",
+          "url": "https://www.shl.com/solutions/products/product-catalog/view/ms-excel-new/"
+        },
+        {
+          "name": "MS PowerPoint (New)",
+          "url": "https://www.shl.com/solutions/products/product-catalog/view/ms-powerpoint-new/"
+        }
+      ]
+    },
+    {
+      "id": "q17",
+      "query": "SAP consultant for materials management and sales and distribution.",
+      "relevant": [
+        {
+          "name": "SAP Materials Management (New)",
+          "url": "https://www.shl.com/solutions/products/product-catalog/view/sap-materials-management-new/"
+        },
+        {
+          "name": "SAP SD (Sales and Distribution) (New)",
+          "url": "https://www.shl.com/solutions/products/product-catalog/view/sap-sd-sales-and-distribution-new/"
+        }
+      ]
+    },
+    {
+      "id": "q18",
+      "query": "Cloud engineer who develops on AWS.",
+      "relevant": [
+        {
+          "name": "Amazon Web Services (AWS) Development (New)",
+          "url": "https://www.shl.com/solutions/products/product-catalog/view/amazon-web-services-aws-development-new/"
+        },
+        {
+          "name": "Cloud Computing (New)",
+          "url": "https://www.shl.com/solutions/products/product-catalog/view/cloud-computing-new/"
+        }
+      ]
+    },
+    {
+      "id": "q19",
+      "query": "Digital marketer to handle SEO, social media and online advertising.",
+      "relevant": [
+        {
+          "name": "Search Engine Optimization (New)",
+          "url": "https://www.shl.com/solutions/products/product-catalog/view/search-engine-optimization-new/"
+        },
+        {
+          "name": "Social Media (New)",
+          "url": "https://www.shl.com/solutions/products/product-catalog/view/social-media-new/"
+        },
+        {
+          "name": "Digital Advertising (New)",
+          "url": "https://www.shl.com/solutions/products/product-catalog/view/digital-advertising-new/"
+        },
+        {
+          "name": "Marketing (New)",
+          "url": "https://www.shl.com/solutions/products/product-catalog/view/marketing-new/"
+        }
+      ]
+    },
+    {
+      "id": "q20",
+      "query": "Branch manager for a retail bank.",
+      "relevant": [
+        {
+          "name": "Branch Manager - Short Form",
+          "url": "https://www.shl.com/solutions/products/product-catalog/view/branch-manager-short-form/"
+        }
+      ]
+    },
+    {
+      "id": "q21",
+      "query": "Data entry operator with fast, accurate typing.",
+      "relevant": [
+        {
+          "name": "Data Entry (New)",
+          "url": "https://www.shl.com/solutions/products/product-catalog/view/data-entry-new/"
+        },
+        {
+          "name": "Data Entry Alphanumeric Split Screen - US",
+          "url": "https://www.shl.com/solutions/products/product-catalog/view/data-entry-alphanumeric-split-screen-us/"
+        },
+        {
+          "name": "Data Entry Numeric Split Screen - US",
+          "url": "https://www.shl.com/solutions/products/product-catalog/view/data-entry-numeric-split-screen-us/"
+        },
+        {
+          "name": "Data Entry Ten Key Split Screen",
+          "url": "https://www.shl.com/solutions/products/product-catalog/view/data-entry-ten-key-split-screen/"
+        },
+        {
+          "name": "Typing (New)",
+          "url": "https://www.shl.com/solutions/products/product-catalog/view/typing-new/"
+        },
+        {
+          "name": "Split Screen Typing Test - Form 1",
+          "url": "https://www.shl.com/solutions/products/product-catalog/view/split-screen-typing-test-form-1/"
+        }
+      ]
+    },
+    {
+      "id": "q22",
+      "query": "Graduate mechanical engineers for a production plant.",
+      "relevant": [
+        {
+          "name": "Mechanical Engineering (New)",
+          "url": "https://www.shl.com/solutions/products/product-catalog/view/mechanical-engineering-new/"
+        },
+        {
+          "name": "Production Engineering (New)",
+          "url": "https://www.shl.com/solutions/products/product-catalog/view/production-engineering-new/"
+        },
+        {
+          "name": "Production and Industrial Engineering (New)",
+          "url": "https://www.shl.com/solutions/products/product-catalog/view/production-and-industrial-engineering-new/"
+        }
+      ]
+    },
+    {
+      "id": "q23",
+      "query": "Nurses who know medical terminology.",
+      "relevant": [
+        {
+          "name": "Nursing (New)",
+          "url": "https://www.shl.com/solutions/products/product-catalog/view/nursing-new/"
+        },
+        {
+          "name": "Medical Terminology (New)",
+          "url": "https://www.shl.com/solutions/products/product-catalog/view/medical-terminology-new/"
+        }
+      ]
+    },
+    {
+      "id": "q24",
+      "query": "Measure inductive and deductive reasoning in 20 minutes or less.",
+      "relevant": [
+        {
+          "name": "SHL Verify Interactive - Inductive Reasoning",
+          "url": "https://www.shl.com/solutions/products/product-catalog/view/shl-verify-interactive-inductive-reasoning/"
+        },
+        {
+          "name": "SHL Verify Interactive – Deductive Reasoning",
+          "url": "https://www.shl.com/solutions/products/product-catalog/view/shl-verify-interactive-deductive-reasoning/"
+        },
+        {
+          "name": "Verify - Deductive Reasoning",
+          "url": "https://www.shl.com/solutions/products/product-catalog/view/verify-deductive-reasoning/"
+        }
+      ]
+    },
+    {
+      "id": "q25",
+      "query": "Business intelligence developer for SQL Server: SSIS, SSRS and SSAS.",
+      "relevant": [
+        {
+          "name": "SQL Server Analysis Services (SSAS) (New)",
+          "url": "https://www.shl.com/solutions/products/product-catalog/view/sql-server-analysis-services-%28ssas%29-%28new%29/"
+        },
+        {
+          "name": "SQL Server Integration Services (SSIS) (New)",
+          "url": "https://www.shl.com/solutions/products/product-catalog/view/sql-server-integration-services-ssis-new/"
+        },
+        {
+          "name": "SQL Server Reporting Services (SSRS) (New)",
+          "url": "https://www.shl.com/solutions/products/product-catalog/view/sql-server-reporting-services-ssrs-new/"
+        },
+        {
+          "name": "SQL Server (New)",
+          "url": "https://www.shl.com/solutions/products/product-catalog/view/sql-server-new/"
+        },
+        {
+          "name": "Microsoft SQL Server 2014 Programming",
+          "url": "https://www.shl.com/solutions/products/product-catalog/view/microsoft-sql-server-2014-programming/"
+        }
+      ]
+    }
+  ]
+}
