@@ -1,10 +1,9 @@
 # Render blueprint: https://render.com/docs/blueprint-spec
+# To use Gemini, add GEMINI_API_KEY under Environment in the Render dashboard.
 services:
   - type: web
     name: shl-recommender
     runtime: docker
     plan: free
+    region: singapore # cannot be changed after the first deploy
     healthCheckPath: /health
-    envVars:
-      - key: GEMINI_API_KEY # optional
-        sync: false

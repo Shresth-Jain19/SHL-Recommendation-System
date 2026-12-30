@@ -87,7 +87,9 @@ curl http://localhost:8000/recommend -H "Content-Type: application/json" -d '{"q
 
 ## Deploy
 
-The app fits [Render](https://render.com)'s free plan: it peaked at 360 MB of the 512 MB limit in a local test with 20 searches at once. In Render, choose **New > Blueprint** and select this repository; `render.yaml` has the settings. Free apps sleep after 15 idle minutes and take about a minute to wake.
+The app fits [Render](https://render.com)'s free plan: it peaked at 360 MB of the 512 MB limit in a local test with 20 searches at once. The button below uses the settings in `render.yaml`. Free apps sleep after 15 idle minutes and take about a minute to wake.
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/Shresth-Jain19/SHL-Recommendation-System)
 
 ## Develop
 
