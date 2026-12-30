@@ -43,7 +43,7 @@ pip install -r evaluation/requirements.txt
 python evaluation/evaluate.py
 ```
 
-**LLM explanations:** `evaluation/llm_eval.py` asks one or more LLMs to explain the top 3 results using only the catalog text. A person then scores each reason for relevance and grounding without seeing which model wrote it. The report compares quality, consistency between runs, format errors, speed and tokens. Instructions are at the top of the file.
+**LLM explanations:** `evaluation/llm_eval.py` asks one or more LLMs to explain the top 3 results using only the catalog text. A person then scores each reason for relevance and grounding without seeing which model wrote it. The report compares quality, consistency between runs, format errors, speed and tokens. Instructions are at the top of the file. It has not been run with real models yet, so there are no LLM scores to report.
 
 **Limits**
 - 25 queries is a small set, so small differences between methods may not mean much.
