@@ -1,7 +1,16 @@
+# Python
 .venv/
-.pytest_cache/
 __pycache__/
-__init__.py
+.pytest_cache/
+.ruff_cache/
+
+# Built when needed
+data/index.npz
+models/
+
+# Web
+node_modules/
+web/dist/
+
 .env
 .DS_Store
-.devcontainer/

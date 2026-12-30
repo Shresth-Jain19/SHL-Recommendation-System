@@ -1,0 +1,57 @@
+@import "tailwindcss";
+@import "@fontsource-variable/public-sans";
+
+:root {
+  --page: #f3f5f4;
+  --panel: #ffffff;
+  --ink: #16211d;
+  --soft: #55635d;
+  --line: #d5dcd8;
+  --brand: #17594a;
+  --on-brand: #ffffff;
+  --tint: #e2eee9;
+  --alert: #9a3412;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #101614;
+    --panel: #18211e;
+    --ink: #e8eeeb;
+    --soft: #a2b0aa;
+    --line: #2f3b36;
+    --brand: #7cc9b2;
+    --on-brand: #0d1f19;
+    --tint: #20332c;
+    --alert: #fdba74;
+  }
+}
+
+@theme inline {
+  --font-sans: "Public Sans Variable", system-ui, sans-serif;
+  --color-page: var(--page);
+  --color-panel: var(--panel);
+  --color-ink: var(--ink);
+  --color-soft: var(--soft);
+  --color-line: var(--line);
+  --color-brand: var(--brand);
+  --color-on-brand: var(--on-brand);
+  --color-tint: var(--tint);
+  --color-alert: var(--alert);
+}
+
+@layer base {
+  body {
+    background: var(--page);
+    color: var(--ink);
+  }
+  button,
+  summary,
+  select {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
+  }
+}

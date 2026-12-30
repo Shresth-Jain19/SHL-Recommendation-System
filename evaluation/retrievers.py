@@ -1,11 +1,11 @@
 """Search methods under test. Each takes the catalog and returns search(query, k) -> catalog items."""
 import re
 
-MODEL_NAME = "all-mpnet-base-v2"  # same model as app/recommender.py
+MODEL_NAME = "all-mpnet-base-v2"  # the model in the 2025 version of the app
 
 
 def document_text(item, max_chars=None):
-    """Same text layout as build_chroma_db.py, which cuts descriptions at 200 characters."""
+    """Same text as the 2025 app, which cut descriptions at 200 characters."""
     description = item["description"][:max_chars] if max_chars else item["description"]
     return f"{item['name']}: {description}: {item['url']}"
 
@@ -28,7 +28,7 @@ def bm25(catalog, max_chars=None):
 
 
 def mpnet(catalog, max_chars=None):
-    """The search the app uses: MPNet embeddings compared with L2 distance (Chroma's default)."""
+    """The 2025 app's search: MPNet embeddings compared with L2 distance (Chroma's default)."""
     import numpy as np
     from sentence_transformers import SentenceTransformer
 
@@ -42,7 +42,22 @@ def mpnet(catalog, max_chars=None):
     return search
 
 
+def app(catalog):
+    """The search the app uses today, including the time limit it reads from the query."""
+    from shl_recommender.catalog import load_catalog
+    from shl_recommender.search import SearchEngine, find_time_limit
+
+    engine = SearchEngine(load_catalog())
+    by_url = {item["url"]: item for item in catalog}
+
+    def search(query, k):
+        return [by_url[item.url] for item in engine.search(query, k, find_time_limit(query))]
+
+    return search
+
+
 METHODS = {
+    "app": app,
     "bm25-200": lambda catalog: bm25(catalog, 200),
     "bm25-full": lambda catalog: bm25(catalog),
     "mpnet-200": lambda catalog: mpnet(catalog, 200),

@@ -1,0 +1,49 @@
+[project]
+name = "shl-recommender"
+version = "2.0.0"
+description = "Recommends SHL assessments for a job description. Built as a hackathon take-home assignment."
+readme = "README.md"
+requires-python = ">=3.14,<3.15"
+dependencies = [
+    "bm25s>=0.3.18",
+    "fastapi>=0.170",
+    "fastembed>=0.10",
+    "httpx>=0.29",
+    "huggingface-hub>=1.0",
+    "lxml>=6.1",
+    "numpy>=2.6",
+    "trafilatura>=2.4",
+    "uvicorn>=0.58",
+]
+
+[dependency-groups]
+dev = ["pytest>=9.2", "ruff>=0.17", { include-group = "scraper" }]
+scraper = ["beautifulsoup4>=4.15"]
+# Only needed to re-run the older search methods and the LLM check (large download).
+baselines = ["rank-bm25>=0.2.2", "sentence-transformers>=6.3", "torch>=2.9", "requests>=2.32", "python-dotenv>=1.2", "google-genai>=3.12"]
+
+[build-system]
+requires = ["uv_build>=0.11,<1"]
+build-backend = "uv_build"
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["evaluation", "scraper"]
+
+[tool.ruff]
+line-length = 110
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S", "SIM", "RUF"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S"]
+"evaluation/*" = ["S"]

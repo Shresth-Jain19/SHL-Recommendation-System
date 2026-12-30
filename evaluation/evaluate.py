@@ -1,9 +1,10 @@
 """Score the search on the labelled queries in evaluation/queries.json.
 
-    python evaluation/evaluate.py                                # all four methods
-    python evaluation/evaluate.py --methods bm25-200 bm25-full   # no model download
+    uv run python evaluation/evaluate.py --methods app             # the app's search
+    uv run --group baselines python evaluation/evaluate.py         # every method (large download)
 
-mpnet-200 is what the app uses today. Results go to evaluation/results.json and results.md.
+mpnet-200 is what the 2025 version of the app used. Results go to evaluation/results.json and
+results.md. Methods that are not run keep their saved scores.
 """
 import argparse
 import json
@@ -55,11 +56,13 @@ def to_markdown(results, labels):
 
 
 def main():
-    parser = argparse.ArgumentParser()
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--methods", nargs="+", choices=METHODS, default=list(METHODS))
     args = parser.parse_args()
     catalog, labels = load()
-    results = {name: score(METHODS[name](catalog), labels["queries"]) for name in args.methods}
+    saved = json.loads((HERE / "results.json").read_text(encoding="utf-8"))["methods"]
+    fresh = {name: score(METHODS[name](catalog), labels["queries"]) for name in args.methods}
+    results = {name: (saved | fresh)[name] for name in METHODS if name in saved | fresh}
     (HERE / "results.json").write_text(
         json.dumps({"label_status": labels["label_status"], "methods": results}, indent=2, ensure_ascii=False),
         encoding="utf-8")

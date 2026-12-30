@@ -2,12 +2,12 @@
 
 1. generate   Each model explains the top 3 results for every query, twice, using only catalog text.
               Keys: GEMINI_API_KEY and/or GROQ_API_KEY (environment or .env).
-      python evaluation/llm_eval.py generate --model gemini:<model id> --model groq:<model id>
+      uv run --group baselines python evaluation/llm_eval.py generate --model gemini:<model id> --model groq:<model id>
 2. A person fills in evaluation/scoring_sheet.csv. The model name is hidden, and rows are shuffled.
       relevance 1-5  does the reason say why this assessment suits this query?
       grounded  1-5  is every claim supported by the catalog text shown?
 3. summarise  Joins the scores back to the models and writes evaluation/llm_results.md.
-      python evaluation/llm_eval.py summarise
+      uv run --group baselines python evaluation/llm_eval.py summarise
 """
 import argparse
 import csv
@@ -160,7 +160,7 @@ def main():
     commands = parser.add_subparsers(dest="command", required=True)
     gen = commands.add_parser("generate")
     gen.add_argument("--model", action="append", required=True, help="gemini:<model id> or groq:<model id>")
-    gen.add_argument("--method", default="mpnet-200", help="search method from retrievers.py")
+    gen.add_argument("--method", default="app", help="search method from retrievers.py")
     commands.add_parser("summarise")
     args = parser.parse_args()
 

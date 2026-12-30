@@ -75,6 +75,7 @@ def test_scores_outside_range_are_refused():
 
 def test_judge_metrics_by_hand():
     import llm_judge
+
     pairs = [{"yes": y, "relevant": t} for y, t in ((0.9, True), (0.4, True), (0.6, False), (0.1, False))]
     v = llm_judge.verdict_metrics(pairs)
     assert (v["relevant_kept"], v["irrelevant_rejected"], v["accuracy"]) == (0.5, 0.5, 0.5)
@@ -83,6 +84,7 @@ def test_judge_metrics_by_hand():
 
 def test_judge_reorders_by_confidence():
     import llm_judge
+
     items = [{"name": n, "url": n, "description": "d", "duration": "9"} for n in "abcdefghij"]
     queries = [{"id": "q1", "query": "find j", "relevant": [{"name": "j", "url": "j"}]}]
     r = llm_judge.evaluate_model(lambda p: float("Assessment: j" in p), lambda q, k: items[:k], queries)
