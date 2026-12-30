@@ -120,34 +120,44 @@ def test_summary_needs_a_key(monkeypatch):
     assert summarize(BODY) is None
 
 
+def gemini_answer(text):
+    return {
+        "steps": [
+            {"type": "user_input", "content": [{"type": "text", "text": "in"}]},
+            {"type": "model_output", "content": [{"type": "text", "text": text}]},
+        ]
+    }
+
+
+GOOD = gemini_answer('{"title": "Java Developer", "skills": ["Java", "teamwork"]}')
+
+
 @pytest.mark.parametrize(
-    ("status", "answer", "expected"),
+    ("answers", "expected", "calls"),
     [
-        (
-            200,
-            {
-                "steps": [
-                    {"type": "user_input", "content": [{"type": "text", "text": "in"}]},
-                    {
-                        "type": "model_output",
-                        "content": [{"type": "text", "text": "Java developer,\n teamwork."}],
-                    },
-                ]
-            },
-            "Java developer, teamwork.",
-        ),
-        (200, {"unexpected": True}, None),
-        (429, {}, None),
+        ([(200, GOOD)], "Java Developer. Java, teamwork", 1),
+        ([(503, {}), (200, GOOD)], "Java Developer. Java, teamwork", 2),
+        ([(429, {}), (429, {})], None, 2),
+        ([(400, {})], None, 1),
+        ([None, (200, GOOD)], "Java Developer. Java, teamwork", 2),
+        ([(200, gemini_answer("not json"))], None, 1),
+        ([(200, gemini_answer('{"title": "Java Developer"}'))], None, 1),
+        ([(200, {"unexpected": True})], None, 1),
     ],
 )
-def test_summary(monkeypatch, status, answer, expected):
-    sent = {}
+def test_summary(monkeypatch, answers, expected, calls):
+    sent = []
 
     def post(url, **kwargs):
-        sent.update(kwargs)
-        return httpx.Response(status, json=answer, request=httpx.Request("POST", url))
+        sent.append(kwargs["json"])
+        answer = answers[len(sent) - 1]
+        if answer is None:
+            raise httpx.ReadTimeout("slow")
+        return httpx.Response(answer[0], json=answer[1], request=httpx.Request("POST", url))
 
     monkeypatch.setenv("GEMINI_API_KEY", "key")
     monkeypatch.setattr(job_posts.httpx, "post", post)
+    monkeypatch.setattr(job_posts.time, "sleep", lambda seconds: None)
     assert summarize(BODY) == expected
-    assert sent["json"]["store"] is False
+    assert len(sent) == calls
+    assert all(body["store"] is False for body in sent)
