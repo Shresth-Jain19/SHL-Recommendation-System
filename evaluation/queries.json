@@ -1,6 +1,6 @@
 {
-  "label_status": "draft: written by Claude before any search was run, not yet reviewed by the project owner",
-  "label_rule": "An assessment is relevant if it directly tests a skill, role or ability the query names and fits any time limit stated.",
+  "label_status": "written by Claude and checked twice (the second pass, after the keyword baseline had been run, searched all 389 descriptions for each query's key terms and added 11 labels); not yet reviewed by the project owner",
+  "label_rule": "An assessment is relevant if its description says it tests a skill, role or ability the query names and it fits any time limit stated. Reports and vendor-specific versions the query does not name are left out.",
   "queries": [
     {
       "id": "q01",
@@ -41,6 +41,18 @@
         {
           "name": "Interpersonal Communications",
           "url": "https://www.shl.com/solutions/products/product-catalog/view/interpersonal-communications/"
+        },
+        {
+          "name": "Enterprise Java Beans (New)",
+          "url": "https://www.shl.com/solutions/products/product-catalog/view/enterprise-java-beans-new/"
+        },
+        {
+          "name": "Business Communication (adaptive)",
+          "url": "https://www.shl.com/solutions/products/product-catalog/view/business-communication-adaptive/"
+        },
+        {
+          "name": "Business Communications",
+          "url": "https://www.shl.com/solutions/products/product-catalog/view/business-communications/"
         }
       ]
     },
@@ -289,6 +301,18 @@
         {
           "name": "Entry Level Customer Serv-Retail & Contact Center",
           "url": "https://www.shl.com/solutions/products/product-catalog/view/entry-level-customer-serv-retail-and-contact-center/"
+        },
+        {
+          "name": "Sales & Service Phone Simulation",
+          "url": "https://www.shl.com/solutions/products/product-catalog/view/sales-and-service-phone-simulation/"
+        },
+        {
+          "name": "Sales & Service Phone Solution",
+          "url": "https://www.shl.com/solutions/products/product-catalog/view/sales-and-service-phone-solution/"
+        },
+        {
+          "name": "Entry Level Customer Service (General) Solution",
+          "url": "https://www.shl.com/solutions/products/product-catalog/view/entry-level-customer-service-general-solution/"
         }
       ]
     },
@@ -311,6 +335,10 @@
         {
           "name": "Accounts Receivable Simulation (New)",
           "url": "https://www.shl.com/solutions/products/product-catalog/view/accounts-receivable-simulation-new/"
+        },
+        {
+          "name": "Bookkeeping, Accounting, Auditing Clerk Short Form",
+          "url": "https://www.shl.com/solutions/products/product-catalog/view/bookkeeping-accounting-auditing-clerk-short-form/"
         }
       ]
     },
@@ -329,6 +357,14 @@
         {
           "name": "Verify - Numerical Ability",
           "url": "https://www.shl.com/solutions/products/product-catalog/view/verify-numerical-ability/"
+        },
+        {
+          "name": "SHL Verify Interactive G+",
+          "url": "https://www.shl.com/solutions/products/product-catalog/view/shl-verify-interactive-g/"
+        },
+        {
+          "name": "Verify - G+",
+          "url": "https://www.shl.com/solutions/products/product-catalog/view/verify-g/"
         }
       ]
     },
@@ -399,6 +435,14 @@
         {
           "name": "MS PowerPoint (New)",
           "url": "https://www.shl.com/solutions/products/product-catalog/view/ms-powerpoint-new/"
+        },
+        {
+          "name": "MS Office Basic Computer Literacy (New)",
+          "url": "https://www.shl.com/solutions/products/product-catalog/view/ms-office-basic-computer-literacy-new/"
+        },
+        {
+          "name": "Administrative Professional - Short Form",
+          "url": "https://www.shl.com/solutions/products/product-catalog/view/administrative-professional-short-form/"
         }
       ]
     },

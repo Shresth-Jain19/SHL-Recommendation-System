@@ -1,15 +1,15 @@
 {
-  "label_status": "draft: written by Claude before any search was run, not yet reviewed by the project owner",
+  "label_status": "written by Claude and checked twice (the second pass, after the keyword baseline had been run, searched all 389 descriptions for each query's key terms and added 11 labels); not yet reviewed by the project owner",
   "methods": {
     "bm25-200": {
       "mean": {
-        "reciprocal_rank": 0.85,
-        "recall@3": 0.549,
-        "precision@3": 0.68,
-        "recall@5": 0.683,
-        "precision@5": 0.536,
-        "recall@10": 0.866,
-        "precision@10": 0.34
+        "reciprocal_rank": 0.904,
+        "recall@3": 0.535,
+        "precision@3": 0.72,
+        "recall@5": 0.686,
+        "precision@5": 0.592,
+        "recall@10": 0.861,
+        "precision@10": 0.372
       },
       "queries": [
         {
@@ -26,13 +26,13 @@
             "Automata (New)",
             "OPQ User Report"
           ],
-          "reciprocal_rank": 0.14285714285714285,
-          "recall@3": 0.0,
-          "precision@3": 0.0,
-          "recall@5": 0.0,
-          "precision@5": 0.0,
-          "recall@10": 0.1111111111111111,
-          "precision@10": 0.1
+          "reciprocal_rank": 1.0,
+          "recall@3": 0.08333333333333333,
+          "precision@3": 0.3333333333333333,
+          "recall@5": 0.16666666666666666,
+          "precision@5": 0.4,
+          "recall@10": 0.25,
+          "precision@10": 0.3
         },
         {
           "id": "q02",
@@ -247,12 +247,12 @@
             "Administrative Professional - Short Form"
           ],
           "reciprocal_rank": 1.0,
-          "recall@3": 0.5,
-          "precision@3": 0.6666666666666666,
-          "recall@5": 0.75,
-          "precision@5": 0.6,
+          "recall@3": 0.42857142857142855,
+          "precision@3": 1.0,
+          "recall@5": 0.7142857142857143,
+          "precision@5": 1.0,
           "recall@10": 1.0,
-          "precision@10": 0.4
+          "precision@10": 0.7
         },
         {
           "id": "q12",
@@ -269,12 +269,12 @@
             "Cardiology and Diabetes Management (New)"
           ],
           "reciprocal_rank": 1.0,
-          "recall@3": 0.75,
+          "recall@3": 0.6,
           "precision@3": 1.0,
           "recall@5": 1.0,
-          "precision@5": 0.8,
+          "precision@5": 1.0,
           "recall@10": 1.0,
-          "precision@10": 0.4
+          "precision@10": 0.5
         },
         {
           "id": "q13",
@@ -291,12 +291,12 @@
             "Verify - Deductive Reasoning"
           ],
           "reciprocal_rank": 1.0,
-          "recall@3": 0.6666666666666666,
+          "recall@3": 0.4,
           "precision@3": 0.6666666666666666,
-          "recall@5": 0.6666666666666666,
-          "precision@5": 0.4,
-          "recall@10": 1.0,
-          "precision@10": 0.3
+          "recall@5": 0.6,
+          "precision@5": 0.6,
+          "recall@10": 0.8,
+          "precision@10": 0.4
         },
         {
           "id": "q14",
@@ -356,13 +356,13 @@
             "Bank Administrative Assistant - Short Form",
             "Account Manager Solution"
           ],
-          "reciprocal_rank": 0.5,
-          "recall@3": 0.25,
-          "precision@3": 0.6666666666666666,
+          "reciprocal_rank": 1.0,
+          "recall@3": 0.3,
+          "precision@3": 1.0,
           "recall@5": 0.5,
-          "precision@5": 0.8,
-          "recall@10": 0.875,
-          "precision@10": 0.7
+          "precision@5": 1.0,
+          "recall@10": 0.8,
+          "precision@10": 0.8
         },
         {
           "id": "q17",
@@ -566,13 +566,13 @@
     },
     "bm25-full": {
       "mean": {
-        "reciprocal_rank": 0.821,
-        "recall@3": 0.551,
-        "precision@3": 0.68,
-        "recall@5": 0.715,
-        "precision@5": 0.552,
-        "recall@10": 0.804,
-        "precision@10": 0.32
+        "reciprocal_rank": 0.85,
+        "recall@3": 0.542,
+        "precision@3": 0.72,
+        "recall@5": 0.711,
+        "precision@5": 0.6,
+        "recall@10": 0.802,
+        "precision@10": 0.352
       },
       "queries": [
         {
@@ -589,13 +589,13 @@
             "Interviewing and Hiring Concepts (U.S.)",
             "Apprentice 8.0 Job Focused Assessment"
           ],
-          "reciprocal_rank": 0.2,
+          "reciprocal_rank": 0.25,
           "recall@3": 0.0,
           "precision@3": 0.0,
-          "recall@5": 0.1111111111111111,
-          "precision@5": 0.2,
-          "recall@10": 0.1111111111111111,
-          "precision@10": 0.1
+          "recall@5": 0.16666666666666666,
+          "precision@5": 0.4,
+          "recall@10": 0.25,
+          "precision@10": 0.3
         },
         {
           "id": "q02",
@@ -810,12 +810,12 @@
             "WriteX - Email Writing (Customer Service) (New)"
           ],
           "reciprocal_rank": 1.0,
-          "recall@3": 0.5,
-          "precision@3": 0.6666666666666666,
-          "recall@5": 0.75,
-          "precision@5": 0.6,
+          "recall@3": 0.42857142857142855,
+          "precision@3": 1.0,
+          "recall@5": 0.7142857142857143,
+          "precision@5": 1.0,
           "recall@10": 1.0,
-          "precision@10": 0.4
+          "precision@10": 0.7
         },
         {
           "id": "q12",
@@ -832,12 +832,12 @@
             "Electrical and Electronics Engineering (New)"
           ],
           "reciprocal_rank": 1.0,
-          "recall@3": 0.75,
+          "recall@3": 0.6,
           "precision@3": 1.0,
           "recall@5": 1.0,
-          "precision@5": 0.8,
+          "precision@5": 1.0,
           "recall@10": 1.0,
-          "precision@10": 0.4
+          "precision@10": 0.5
         },
         {
           "id": "q13",
@@ -854,12 +854,12 @@
             "Graduate Scenarios Profile Report"
           ],
           "reciprocal_rank": 1.0,
-          "recall@3": 0.6666666666666666,
-          "precision@3": 0.6666666666666666,
-          "recall@5": 1.0,
-          "precision@5": 0.6,
-          "recall@10": 1.0,
-          "precision@10": 0.3
+          "recall@3": 0.6,
+          "precision@3": 1.0,
+          "recall@5": 0.8,
+          "precision@5": 0.8,
+          "recall@10": 0.8,
+          "precision@10": 0.4
         },
         {
           "id": "q14",
@@ -919,13 +919,13 @@
             "MS PowerPoint (New)",
             "Microsoft Excel 365 - Essentials (New)"
           ],
-          "reciprocal_rank": 0.3333333333333333,
-          "recall@3": 0.125,
-          "precision@3": 0.3333333333333333,
-          "recall@5": 0.125,
-          "precision@5": 0.2,
+          "reciprocal_rank": 1.0,
+          "recall@3": 0.2,
+          "precision@3": 0.6666666666666666,
+          "recall@5": 0.2,
+          "precision@5": 0.4,
           "recall@10": 0.5,
-          "precision@10": 0.4
+          "precision@10": 0.5
         },
         {
           "id": "q17",

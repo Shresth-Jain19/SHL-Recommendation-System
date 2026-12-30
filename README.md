@@ -14,7 +14,7 @@ An AI-powered system for recommending SHL assessments based on job descriptions,
 
 ## 📊 Evaluation
 
-The search is scored on 25 hiring queries. For each one, `evaluation/queries.json` lists the assessments that should come back (104 in total). Results are matched on assessment URL, and each correct assessment counts once.
+The search is scored on 25 hiring queries. For each one, `evaluation/queries.json` lists the assessments that should come back (115 in total). Results are matched on assessment URL, and each correct assessment counts once.
 
 | Method | What it does |
 |---|---|
