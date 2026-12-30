@@ -12,24 +12,43 @@ An AI-powered system for recommending SHL assessments based on job descriptions,
 - **User-Friendly Interface**: Clean Streamlit frontend for easy interaction
 - **API Access**: Fully documented FastAPI backend for programmatic access
 
-## 📊 Evaluation Results
+## 📊 Evaluation
 
-These scores come from **one test query**, so they show how the system behaves on a single example. They are not a measure of overall accuracy.
+The search is scored on 25 hiring queries. For each one, `evaluation/queries.json` lists the assessments that should come back (115 in total). Results are matched on assessment URL, and each correct assessment counts once.
 
-**Test query:** "I am hiring for Java developers who can also collaborate effectively with my business teams. Looking for an assessment(s) that can be completed in 40 minutes."
+| Method | What it does |
+|---|---|
+| `mpnet-200` | The search the app uses: MPNet embeddings, descriptions cut at 200 characters |
+| `mpnet-full` | The same, with full descriptions |
+| `bm25-200`, `bm25-full` | Keyword search without embeddings, as a baseline |
 
-The recommendations were compared with a predefined list of 8 relevant assessments. Names were matched with fuzzy matching at an 80% threshold, to allow for small differences in spelling.
+### Results
 
-| Top K | Relevant results returned | Recall | Precision |
-|---|---|---|---|
-| 3 | 3 of 3 | 0.375 | 1.0 |
-| 5 | 5 of 5 | 0.625 | 1.0 |
-| 10 | 7 of 10 | 0.875 | 0.7 |
+| Method | Recall@3 | Recall@5 | Recall@10 | Precision@3 | First correct result (mean reciprocal rank) |
+|---|---|---|---|---|---|
+| `mpnet-200` (the app) | 0.531 | 0.702 | 0.846 | 0.653 | 0.868 |
+| `mpnet-full` | 0.468 | 0.664 | 0.818 | 0.587 | 0.781 |
+| `bm25-200` | 0.535 | 0.686 | 0.861 | 0.720 | 0.904 |
+| `bm25-full` | 0.542 | 0.711 | 0.802 | 0.720 | 0.850 |
 
-- **Recall:** the share of the 8 relevant assessments that were returned. With only 3 results, the highest possible recall is 0.375.
-- **Precision:** the share of returned assessments that were relevant.
+- **MPNet and keyword search are effectively tied.** Recall@10 differs by 0.014, well within the noise for 25 queries (95% bootstrap interval for the difference: -0.13 to +0.09).
+- **They fail on different queries.** MPNet finds 9 of 12 relevant assessments for "Java developers who can also collaborate", against 3 for keyword search. For "Executive assistant who uses Word, Excel and PowerPoint", MPNet finds 1 of 10, against 8: it returns administrative job tests and misses the named tools.
+- **Full descriptions did not help MPNet.** It scored lower on every measure than with the 200-character cut, though most of those gaps are also within the noise.
+- **Next step to test:** combining both rankings, since their mistakes differ.
 
-`evaluation/evaluate.py` also defines a second text query and a job URL query. Their results are not included here.
+All scores: [evaluation/results.md](evaluation/results.md)
+
+```bash
+pip install -r evaluation/requirements.txt
+python evaluation/evaluate.py
+```
+
+**LLM explanations:** `evaluation/llm_eval.py` asks one or more LLMs to explain the top 3 results using only the catalog text. A person then scores each reason for relevance and grounding without seeing which model wrote it. The report compares quality, consistency between runs, format errors, speed and tokens. Instructions are at the top of the file. It has not been run with real models yet, so there are no LLM scores to report.
+
+**Limits**
+- 25 queries is a small set, so small differences between methods may not mean much.
+- Many queries use words that appear in assessment names, which favors keyword search.
+- The app does not filter by duration, so a time limit in a query is not enforced.
 
 ## 🔧 Technology Stack
 
@@ -98,6 +117,8 @@ SHL-Recommendation-System/
 │   ├── gemini_utils.py      # Google Gemini API integration and prompt handling
 │   ├── main.py              # FastAPI application with /recommend endpoint
 │   └── recommender.py       # Core logic for retrieving and ranking recommendations
+│
+├── evaluation/              # Labelled queries, search scoring and LLM comparison
 │
 ├── data/                    # Local data storage
 │   ├── chroma_db/           # ChromaDB vector database files
