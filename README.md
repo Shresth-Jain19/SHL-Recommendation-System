@@ -22,7 +22,21 @@ The search is scored on 25 hiring queries. For each one, `evaluation/queries.jso
 | `mpnet-full` | The same, with full descriptions |
 | `bm25-200`, `bm25-full` | Keyword search without embeddings, as a baseline |
 
-Latest scores: [evaluation/results.md](evaluation/results.md)
+### Results
+
+| Method | Recall@3 | Recall@5 | Recall@10 | Precision@3 | First correct result (mean reciprocal rank) |
+|---|---|---|---|---|---|
+| `mpnet-200` (the app) | 0.531 | 0.702 | 0.846 | 0.653 | 0.868 |
+| `mpnet-full` | 0.468 | 0.664 | 0.818 | 0.587 | 0.781 |
+| `bm25-200` | 0.535 | 0.686 | 0.861 | 0.720 | 0.904 |
+| `bm25-full` | 0.542 | 0.711 | 0.802 | 0.720 | 0.850 |
+
+- **MPNet and keyword search are effectively tied.** Recall@10 differs by 0.014, well within the noise for 25 queries (95% bootstrap interval for the difference: -0.13 to +0.09).
+- **They fail on different queries.** MPNet finds 9 of 12 relevant assessments for "Java developers who can also collaborate", against 3 for keyword search. For "Executive assistant who uses Word, Excel and PowerPoint", MPNet finds 1 of 10, against 8: it returns administrative job tests and misses the named tools.
+- **Full descriptions did not help MPNet.** It scored lower on every measure than with the 200-character cut, though most of those gaps are also within the noise.
+- **Next step to test:** combining both rankings, since their mistakes differ.
+
+All scores: [evaluation/results.md](evaluation/results.md)
 
 ```bash
 pip install -r evaluation/requirements.txt
