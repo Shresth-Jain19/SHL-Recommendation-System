@@ -2,6 +2,7 @@ import { type FormEvent, type ReactNode, useRef, useState } from "react";
 import { type Assessment, type Recommendation, recommend } from "./api";
 
 const MAX_CHARS = 20_000;
+const LONG_TEXT = 700; // same as in api.py
 
 const EXAMPLES = [
   "Java developers who can also work with business teams, in 40 minutes",
@@ -13,7 +14,7 @@ type Status =
   | { kind: "idle" }
   | { kind: "loading" }
   | { kind: "error"; message: string }
-  | { kind: "done"; data: Recommendation };
+  | { kind: "done"; data: Recommendation; weak: boolean };
 
 // "auto" reads a limit from the search text, "any" ignores it.
 type Limit = "auto" | "any" | "15" | "30" | "45" | "60";
@@ -43,7 +44,8 @@ export function App() {
         },
         controller.signal,
       );
-      setStatus({ kind: "done", data });
+      const isLong = data.source === "job_page" || text.trim().length > LONG_TEXT;
+      setStatus({ kind: "done", data, weak: isLong && !data.summary });
     } catch (error) {
       if (controller.signal.aborted) return;
       setStatus({ kind: "error", message: (error as Error).message });
@@ -156,7 +158,7 @@ export function App() {
             {status.message}
           </p>
         )}
-        {status.kind === "done" && <Results data={status.data} />}
+        {status.kind === "done" && <Results data={status.data} weak={status.weak} />}
       </main>
 
       <footer className="border-t border-line pt-5 text-sm text-soft lg:col-span-2">
@@ -191,8 +193,8 @@ function Select(props: {
   );
 }
 
-function Results({ data }: { data: Recommendation }) {
-  const { results, max_minutes, summary, source } = data;
+function Results({ data, weak }: { data: Recommendation; weak: boolean }) {
+  const { results, max_minutes, summary } = data;
   if (results.length === 0) {
     return <p>No assessment fits these filters. Try a longer time limit.</p>;
   }
@@ -206,8 +208,11 @@ function Results({ data }: { data: Recommendation }) {
           Limited to {max_minutes} minutes each. Assessments with no listed length are still shown.
         </p>
       )}
-      {source === "job_page" && !summary && (
-        <p className="mt-1 text-sm text-soft">Based on the text of the job page.</p>
+      {weak && (
+        <p className="mt-3 rounded-lg bg-tint p-3 text-sm">
+          Full job descriptions give weaker matches. For better results, describe the role and its
+          main skills in a sentence or two.
+        </p>
       )}
       {summary && (
         <p className="mt-3 rounded-lg bg-tint p-3 text-sm">

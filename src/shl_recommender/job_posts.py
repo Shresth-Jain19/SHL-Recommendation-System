@@ -4,6 +4,7 @@ import ipaddress
 import json
 import logging
 import os
+import re
 import socket
 import time
 
@@ -18,6 +19,12 @@ MAX_BYTES = 3_000_000
 MAX_SECONDS = 15
 MAX_REDIRECTS = 5
 MIN_TEXT = 200  # a job page with less text than this was probably blocked or needs a login
+
+# Pages without embedded job data must use at least three of these to count as a job posting.
+JOB_WORDS = re.compile(
+    r"responsib|qualif|requirement|experience|skills|you will|you'll|you have|full[- ]time|salary",
+    re.IGNORECASE,
+)
 
 GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/interactions"
 GEMINI_MODEL = "gemini-3.5-flash-lite"
@@ -136,6 +143,11 @@ def extract_job_text(page: bytes) -> str:
         raise JobPageError(
             "No job description could be read from that page. It may need a login. "
             "Paste the description instead."
+        )
+    if len({word.lower() for word in JOB_WORDS.findall(text)}) < 3:
+        raise JobPageError(
+            "That page does not look like a single job posting. Open the job itself and copy its link, "
+            "or paste the description."
         )
     return " ".join(text.split())
 

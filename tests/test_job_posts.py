@@ -9,7 +9,7 @@ import pytest
 from shl_recommender import job_posts
 from shl_recommender.job_posts import JobPageError, extract_job_text, fetch, is_url, summarize
 
-BODY = "We need a Java developer who can work with business teams. " * 6
+BODY = "We need a Java developer with experience and skills. You will work with business teams. " * 4
 
 
 def test_is_url():
@@ -39,6 +39,12 @@ def test_falls_back_to_page_text():
 def test_unreadable_page_is_an_error(page):
     with pytest.raises(JobPageError):
         extract_job_text(page)
+
+
+def test_a_general_careers_page_is_refused():
+    text = "Work on problems that matter. We embrace diverse perspectives and backgrounds. " * 10
+    with pytest.raises(JobPageError, match="does not look like a single job"):
+        extract_job_text(f"<html><body><article><p>{text}</p></article></body></html>".encode())
 
 
 @pytest.mark.parametrize(

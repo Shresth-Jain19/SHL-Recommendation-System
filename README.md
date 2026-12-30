@@ -22,7 +22,7 @@ Open http://localhost:8000. The API documentation is at http://localhost:8000/do
 
 The search model and index are inside the image, so the app needs no API key and searches work offline.
 
-**Optional:** a free [Gemini API key](https://aistudio.google.com/apikey) lets the app shorten long job descriptions before searching. Copy `.env.example` to `.env`, add the key, and add `--env-file .env` to the `docker run` command. Google may use free-tier content to improve its products, so do not send confidential job descriptions.
+**Recommended for full job descriptions and links:** a free [Gemini API key](https://aistudio.google.com/apikey) lets the app shorten them before searching. Copy `.env.example` to `.env`, add the key, and add `--env-file .env` to the `docker run` command. Google may use free-tier content to improve its products, so do not send confidential job descriptions.
 
 ## How it works
 
@@ -56,7 +56,7 @@ A test fails if any of these five scores drops below the best that the 2025 meth
 - **The set is small.** Against the 2025 version, the gains in precision@3 (+0.20, 95% interval +0.08 to +0.33) and recall@10 (+0.10, +0.01 to +0.21) are clear. The gains in recall@3 and recall@5 could still be chance.
 - **The model was chosen on these same queries**, so expect slightly lower scores on new ones.
 - **The labels were written by Claude** and have not been reviewed by the project owner yet.
-- **Full job descriptions are not covered.** All 25 queries are short.
+- **Full job descriptions match less well.** All 25 queries are short. In a check of 14 real postings without the Gemini step, company background text often outweighed the skills. The app says so when this applies.
 
 An earlier check of whether small open-source LLMs can judge relevance is in [evaluation/judge_results.md](evaluation/judge_results.md). It used the 2025 version's results.
 
