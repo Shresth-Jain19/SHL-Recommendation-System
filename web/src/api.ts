@@ -42,6 +42,9 @@ export async function recommend(search: Search, signal: AbortSignal): Promise<Re
     throw new Error("The server did not answer. Try again in a minute.");
   }
   if (response.ok) return response.json();
+  if (response.status === 502 || response.status === 503) {
+    throw new Error("The site is waking up. Try again in about 30 seconds.");
+  }
   const detail = await response
     .json()
     .then((body) => body.detail)

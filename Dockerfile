@@ -18,7 +18,8 @@ COPY src/ src/
 COPY data/ data/
 RUN uv sync --locked --no-default-groups
 # Download the model and build the index now, so the container starts fast and needs no network.
-RUN .venv/bin/python -c "from shl_recommender.catalog import load_catalog; from shl_recommender.search import SearchEngine; SearchEngine(load_catalog())"
+RUN .venv/bin/python -c "from shl_recommender.catalog import load_catalog; from shl_recommender.search import SearchEngine; SearchEngine(load_catalog())" \
+    && chmod -R a+rX models
 
 FROM python:3.14-slim
 WORKDIR /app
