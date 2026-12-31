@@ -171,13 +171,18 @@ def read_job_page(url: str) -> str:
     return extract_job_text(fetch(url))
 
 
+def gemini_model() -> str | None:
+    """The Gemini model in use, or None without a key."""
+    return os.environ.get("GEMINI_MODEL", GEMINI_MODEL) if os.environ.get("GEMINI_API_KEY") else None
+
+
 def summarize(text: str) -> str | None:
     """Shorten a long job description with Gemini. Returns None without a key or if the call fails."""
     key = os.environ.get("GEMINI_API_KEY")
     if not key:
         return None
     body = {
-        "model": os.environ.get("GEMINI_MODEL", GEMINI_MODEL),
+        "model": gemini_model(),
         "system_instruction": GEMINI_INSTRUCTION,
         "input": text[:20_000],
         "response_format": GEMINI_FORMAT,

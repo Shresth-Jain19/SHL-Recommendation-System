@@ -83,7 +83,7 @@ curl http://localhost:8000/recommend -H "Content-Type: application/json" -d '{"q
 | `detect_time_limit` | true | Read a time limit from short queries |
 | `individual_only` | false | Leave out pre-packaged job solutions |
 
-`GET /health` reports whether the app is ready.
+`GET /health` reports whether the app is ready, which Gemini model it uses and, on Render, the running commit. Set `GEMINI_MODEL` to use a different Gemini model.
 
 ## Deploy
 

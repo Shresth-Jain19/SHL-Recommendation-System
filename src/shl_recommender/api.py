@@ -1,5 +1,6 @@
 """HTTP API, and the web page when it has been built."""
 
+import os
 from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Annotated, Literal
@@ -9,7 +10,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field, StringConstraints
 
 from .catalog import Assessment, load_catalog
-from .job_posts import JobPageError, is_url, read_job_page, summarize
+from .job_posts import JobPageError, gemini_model, is_url, read_job_page, summarize
 from .search import SearchEngine, find_time_limit
 
 WEB_DIR = Path(__file__).resolve().parents[2] / "web" / "dist"
@@ -67,7 +68,12 @@ app = FastAPI(title="SHL Assessment Recommender", version="2.0.0", lifespan=life
 
 @app.get("/health")
 def health(request: Request) -> dict:
-    return {"status": "healthy", "assessments": len(request.app.state.engine.catalog)}
+    return {
+        "status": "healthy",
+        "assessments": len(request.app.state.engine.catalog),
+        "gemini_model": gemini_model(),
+        "commit": os.environ.get("RENDER_GIT_COMMIT", "")[:7] or None,  # set by Render
+    }
 
 
 @app.post("/recommend")

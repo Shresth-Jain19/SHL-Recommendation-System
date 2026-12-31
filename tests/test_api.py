@@ -15,8 +15,15 @@ def no_key(monkeypatch):
     monkeypatch.delenv("GEMINI_API_KEY", raising=False)
 
 
-def test_health(client):
-    assert client.get("/health").json() == {"status": "healthy", "assessments": 389}
+def test_health(client, monkeypatch):
+    body = client.get("/health").json()
+    assert body == {"status": "healthy", "assessments": 389, "gemini_model": None, "commit": None}
+    monkeypatch.setenv("GEMINI_API_KEY", "secret-key")
+    monkeypatch.setenv("GEMINI_MODEL", "gemini-helium")
+    monkeypatch.setenv("RENDER_GIT_COMMIT", "0123456789abcdef")
+    response = client.get("/health")
+    assert (response.json()["gemini_model"], response.json()["commit"]) == ("gemini-helium", "0123456")
+    assert "secret-key" not in response.text
 
 
 def test_recommend(client):
