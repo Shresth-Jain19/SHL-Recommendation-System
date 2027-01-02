@@ -117,6 +117,8 @@ python evaluation/llm_judge.py
    streamlit run frontend/streamlit_app.py
    ```
 
+   The front end calls `http://localhost:8000` by default. Set `API_URL` to use a deployed API, and `GEMINI_MODEL` to change the model used to read job URLs.
+
 3. Open your browser and navigate to http://localhost:8501
 
 ## 🔍 Usage

@@ -1,10 +1,12 @@
+import os
+
 import streamlit as st
 import requests
 import pandas as pd
 
 st.set_page_config(page_title="SHL Assessment Recommendation", page_icon="🎯", layout="wide")
 
-API_URL = "http://65.2.125.132"
+API_URL = os.getenv("API_URL", "http://localhost:8000")
 
 # Custom CSS for modern look
 st.markdown("""
@@ -59,17 +61,19 @@ if st.button("Get Recommendations"):
                 if response.status_code == 200:
                     results = response.json()
                     if results:
-                        df = pd.DataFrame(results)
-                        # Make assessment names clickable
-                        df["name"] = df.apply(lambda row: f'<a href="{row["url"]}" target="_blank">{row["name"]}</a>', axis=1)
-                        df = df.rename(columns={
-                            "name": "Assessment Name",
-                            "remote_testing": "Remote Testing",
-                            "adaptive_irt_support": "Adaptive/IRT Support",
-                            "duration": "Duration",
-                            "test_type": "Test Type"
-                        })
-                        st.markdown(df.to_html(escape=False, index=False), unsafe_allow_html=True)
+                        st.dataframe(
+                            pd.DataFrame(results),
+                            hide_index=True,
+                            column_order=["name", "url", "test_type", "duration", "remote_testing", "adaptive_irt_support"],
+                            column_config={
+                                "name": "Assessment",
+                                "url": st.column_config.LinkColumn("Link", display_text="Open"),
+                                "test_type": "Test type",
+                                "duration": "Duration",
+                                "remote_testing": "Remote testing",
+                                "adaptive_irt_support": "Adaptive/IRT",
+                            },
+                        )
                     else:
                         st.info("No recommendations found for your input.")
                 else:

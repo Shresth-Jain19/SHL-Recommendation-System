@@ -1,52 +1,44 @@
-from google import genai
-from google.genai.types import Tool, GenerateContentConfig, GoogleSearch
 import os
-from dotenv import load_dotenv
 
-# Load environment variables from .env file
+from dotenv import load_dotenv
+from google import genai
+from google.genai.types import GenerateContentConfig, Tool, UrlContext
+
 load_dotenv()
 
-# === FETCH API KEY ===
-GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
-if not GEMINI_API_KEY:
-    print("⚠️ Warning: GEMINI_API_KEY not found in environment variables")
+MODEL_ID = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
 
-# === CONFIGURE GEMINI ===
-client = genai.Client(api_key=GEMINI_API_KEY)
+_client = None
 
-# === PROMPT AND MODEL ===
-model_id = "gemini-2.5-flash-preview-04-17"  # Using the latest available Gemini model
+
+def _get_client():
+    """Create the client on first use, so text search works without a key."""
+    global _client
+    if _client is None:
+        key = os.getenv("GEMINI_API_KEY")
+        if not key:
+            raise RuntimeError("GEMINI_API_KEY is not set")
+        _client = genai.Client(api_key=key)
+    return _client
+
 
 def get_query_from_url(url: str) -> str:
-    # Carefully crafted prompt to guide Gemini's extraction
+    """Summarise a job posting as a search query. Raises if the page cannot be read."""
     prompt = f"""
-    Visit this job URL and read the full job description carefully:
+    Read the job description at this URL:
     {url}
 
-    Now generate a **natural language search query** as if someone is trying to find the best SHL assessment(s) for this role.
-
-    Include:
-    - Job title
-    - Key skills (technical + cognitive if any)
-    - Level of the role
-    - Time constraint if mentioned
-    - Output must be ≤ 2 sentences, plain text only
+    Write a search query for finding the best SHL assessments for this role.
+    Include the job title, key skills, level and any time limit.
+    Use at most 2 sentences of plain text.
+    If you cannot read the page, reply with exactly: UNREADABLE
     """
-
-    try:
-        # Call Gemini API with web search capabilities
-        response = client.models.generate_content(
-            contents=prompt,
-            model=model_id,
-            config=GenerateContentConfig(
-                tools=[Tool(google_search=GoogleSearch())], 
-                response_modalities=["TEXT"]
-            ),
-        )
-        return response.text.strip()
-    except Exception as e:
-        # Log error and return fallback query
-        print(f"⚠️ Gemini failed: {e}")
-        return (
-            "Entry-level role, basic technical and cognitive skills, under 30 minutes"
-        )
+    response = _get_client().models.generate_content(
+        model=MODEL_ID,
+        contents=prompt,
+        config=GenerateContentConfig(tools=[Tool(url_context=UrlContext())]),
+    )
+    query = (response.text or "").strip()
+    if not query or "UNREADABLE" in query:
+        raise RuntimeError("Could not read the job posting")
+    return query

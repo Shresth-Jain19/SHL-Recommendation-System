@@ -138,7 +138,7 @@ def cached_search(query_text, top_k):
     return chroma_search(query_text, top_k)
 
 @app.post("/recommend")
-async def recommend_assessments(
+def recommend_assessments(
     request: RecommendRequest, 
     top_k: int = Query(5, ge=1, le=10),  # Default to fewer results
     background_tasks: BackgroundTasks = None
@@ -153,8 +153,14 @@ async def recommend_assessments(
         # Process URL if provided
         if request.query.startswith("http"):
             logger.info(f"Processing URL: {request.query[:50]}...")
-            prompt = get_query_from_url(request.query)
-            query_text = prompt
+            try:
+                query_text = get_query_from_url(request.query)
+            except Exception as e:
+                logger.error(f"Could not read job URL: {e}")
+                raise HTTPException(
+                    status_code=502,
+                    detail="Could not read that job URL. Paste the job description instead.",
+                )
         else:
             query_text = request.query
             logger.info(f"Processing text query: {query_text[:50]}...")
@@ -206,15 +212,16 @@ async def recommend_assessments(
         
         logger.info(f"Returning {len(response)} formatted assessment responses")
         return response
+    except HTTPException:
+        raise
     except Exception as e:
         # Force cleanup on error
         force_gc()
         
         duration = time.time() - start_time
-        error_msg = f"Internal server error: {str(e)}"
-        logger.error(f"Error in recommend_assessments after {duration:.2f}s: {error_msg}")
+        logger.error(f"Error in recommend_assessments after {duration:.2f}s: {e}")
         logger.error(traceback.format_exc())
-        raise HTTPException(status_code=500, detail=error_msg)
+        raise HTTPException(status_code=500, detail="Internal server error")
 
 
 # CORS middleware
